@@ -21,6 +21,15 @@
 .delay-200 { animation-delay: 0.2s; }
 .delay-300 { animation-delay: 0.3s; }
 
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
 @layer utilities {
   .glass-card {
     @apply bg-white/40 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_rgba(99,32,238,0.08)];

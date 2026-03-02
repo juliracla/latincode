@@ -21,6 +21,9 @@ export const Contact = () => {
         setError(null);
 
         try {
+            if (!supabase) {
+                throw new Error('Supabase client is not initialized. Please check environment variables.');
+            }
             const { error: submitError } = await supabase
                 .from('contacts')
                 .insert([
