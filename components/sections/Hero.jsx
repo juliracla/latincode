@@ -37,14 +37,13 @@ export const Hero = () => {
                     <div className="hidden md:flex flex-wrap justify-center md:justify-start gap-3 pt-4 opacity-0 animate-fade-in delay-300">
                         {[
                             { icon: 'fa-tiktok', label: 'tiktok', href: 'https://www.tiktok.com/@latin.code?_r=1&_t=ZS-94HeCXKUv8E' },
-                            { icon: 'fa-instagram', label: 'Instagram', href: 'https://www.instagram.com/latin.code?igsh=MXhoZmhjNWo3em50NA==' },
-                            { icon: 'fa-envelope', label: 'email', solid: true, href: 'mailto:contacto@latincode.com' }
+                            { icon: 'fa-instagram', label: 'Instagram', href: 'https://www.instagram.com/latin.code?igsh=MXhoZmhjNWo3em50NA==' }
                         ].map((social, idx) => (
-                            <a key={idx} href={social.href} target={social.href.startsWith('http') ? "_blank" : undefined} rel={social.href.startsWith('http') ? "noopener noreferrer" : undefined} className="glass-card flex items-center gap-2 px-3 py-2 rounded-full transition-all group hover:scale-105 hover:bg-white/60">
-                                <div className="w-6 h-6 rounded-full bg-brand-purple/10 flex items-center justify-center text-brand-purple group-hover:bg-brand-purple group-hover:text-white transition-colors">
-                                    <i className={`${social.solid ? 'fa-solid' : 'fa-brands'} ${social.icon} text-[10px]`}></i>
+                            <a key={idx} href={social.href} target={social.href.startsWith('http') ? "_blank" : undefined} rel={social.href.startsWith('http') ? "noopener noreferrer" : undefined} className="glass-card flex items-center gap-3 px-4 py-2.5 rounded-full transition-all group hover:scale-105 hover:bg-white/60">
+                                <div className="w-9 h-9 rounded-full bg-brand-purple/10 flex items-center justify-center text-brand-purple group-hover:bg-brand-purple group-hover:text-white transition-colors">
+                                    <i className={`${social.solid ? 'fa-solid' : 'fa-brands'} ${social.icon} text-base`}></i>
                                 </div>
-                                <span className="font-bold text-slate-700 text-[9px] md:text-[10px] uppercase tracking-widest">{social.label}</span>
+                                <span className="font-bold text-slate-700 text-[11px] uppercase tracking-widest">{social.label}</span>
                             </a>
                         ))}
                     </div>

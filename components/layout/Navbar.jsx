@@ -155,15 +155,12 @@ export const Navbar = () => {
                             </a>
                             
                             {/* Social Footer in Menu */}
-                            <div className="flex justify-center gap-8">
-                                <a href="https://www.tiktok.com/@latin.code?_r=1&_t=ZS-94HeCXKUv8E" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full border border-slate-100 flex items-center justify-center text-slate-400 hover:text-brand-purple hover:border-brand-purple transition-all">
-                                    <i className="fa-brands fa-tiktok text-xl"></i>
+                            <div className="flex justify-center gap-10">
+                                <a href="https://www.tiktok.com/@latin.code?_r=1&_t=ZS-94HeCXKUv8E" target="_blank" rel="noopener noreferrer" className="w-14 h-14 rounded-2xl border border-slate-100 flex items-center justify-center text-slate-400 hover:text-brand-purple hover:border-brand-purple transition-all shadow-sm">
+                                    <i className="fa-brands fa-tiktok text-2xl"></i>
                                 </a>
-                                <a href="https://www.instagram.com/latin.code?igsh=MXhoZmhjNWo3em50NA==" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full border border-slate-100 flex items-center justify-center text-slate-400 hover:text-brand-purple hover:border-brand-purple transition-all">
-                                    <i className="fa-brands fa-instagram text-xl"></i>
-                                </a>
-                                <a href="mailto:contacto@latincode.com" className="w-12 h-12 rounded-full border border-slate-100 flex items-center justify-center text-slate-400 hover:text-brand-purple hover:border-brand-purple transition-all">
-                                    <i className="fa-solid fa-envelope text-xl"></i>
+                                <a href="https://www.instagram.com/latin.code?igsh=MXhoZmhjNWo3em50NA==" target="_blank" rel="noopener noreferrer" className="w-14 h-14 rounded-2xl border border-slate-100 flex items-center justify-center text-slate-400 hover:text-brand-purple hover:border-brand-purple transition-all shadow-sm">
+                                    <i className="fa-brands fa-instagram text-2xl"></i>
                                 </a>
                             </div>
                         </div>

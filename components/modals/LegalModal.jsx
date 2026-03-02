@@ -40,7 +40,7 @@ export const LegalModal = ({ isOpen, onClose, title, type }) => {
 
                 <section className="space-y-3">
                     <h4 className="text-slate-900 font-bold">4. Contacto</h4>
-                    <p>Si tiene alguna pregunta sobre esta política, puede contactarnos en <strong>contacto@latincode.com</strong>.</p>
+                    <p>Si tiene alguna pregunta sobre esta política, puede contactarnos por medio de <strong>mensaje interno de TikTok o Instagram</strong>.</p>
                 </section>
             </div>
         ),
