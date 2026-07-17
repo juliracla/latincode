@@ -77,18 +77,18 @@ const projects = [
         video: '/n8n-demo.mp4',
     },
     {
-        title: 'Escáner de precios con IA',
-        desc: 'Aplicación móvil que escanea precios de productos en un supermercado usando inteligencia artificial.',
-        icon: 'fa-boxes-stacked',
-        tags: ['React Native', 'Supabase', 'IA'],
-        link: 'https://www.pareai.co/',
-    },
-    {
         title: 'Sistema de Inventarios',
         desc: 'Aplicación web para gestionar inventarios de una empresa de mobiliario de forma sencilla y centralizada.',
         icon: 'fa-warehouse',
         tags: ['Web', 'Dashboard'],
         link: 'https://jiracontrol.lat/auth',
+    },
+    {
+        title: 'Tu Concurso Docente',
+        desc: 'Plataforma web para la preparación del concurso docente: simulacros, material de estudio y seguimiento del progreso de cada aspirante.',
+        icon: 'fa-graduation-cap',
+        tags: ['Web App', 'Educación'],
+        link: 'https://tuconcursodocente.co',
     },
     {
         title: 'Greenly · Gestión de tareas',
@@ -97,7 +97,16 @@ const projects = [
         tags: ['Web App', 'Productividad', 'Equipos'],
         link: 'https://greenly.lat/login',
     },
+    {
+        title: 'Escáner de precios con IA',
+        desc: 'Aplicación móvil que escanea precios de productos en un supermercado usando inteligencia artificial.',
+        icon: 'fa-boxes-stacked',
+        tags: ['React Native', 'Supabase', 'IA'],
+        link: 'https://www.pareai.co/',
+    },
 ];
+
+const projTotal = projects.length;
 
 const bubbleStyles = {
     purple: {
@@ -130,8 +139,13 @@ export const Hero = () => {
     const [socialOpen, setSocialOpen] = useState(false); // mobile social drawer
     const [current, setCurrent] = useState(0);        // carousel slide index
     const [videoOpen, setVideoOpen] = useState(null); // video demo viewer src
+    const [projIndex, setProjIndex] = useState(0);    // projects carousel index
+    const [perView, setPerView] = useState(2);        // projects cards per view
+    const pausedRef = useRef(false);                  // autoplay pause on hover
     const trackRef = useRef(null);
     const [trackH, setTrackH] = useState(null);       // height of active slide
+
+    const projMax = Math.max(0, projTotal - perView); // last valid projects index
 
     useEffect(() => {
         const onKey = (e) => { if (e.key === 'Escape') { setActive(null); setSocialOpen(false); setVideoOpen(null); } };
@@ -153,6 +167,26 @@ export const Hero = () => {
         window.addEventListener('resize', measure);
         return () => { ro.disconnect(); window.removeEventListener('resize', measure); };
     }, [current]);
+
+    // Projects carousel: cards per view responsive to screen width
+    useEffect(() => {
+        const upd = () => setPerView(window.innerWidth < 768 ? 1 : 2);
+        upd();
+        window.addEventListener('resize', upd);
+        return () => window.removeEventListener('resize', upd);
+    }, []);
+
+    // Clamp index if the number of visible cards changes
+    useEffect(() => { setProjIndex((i) => Math.min(i, projMax)); }, [projMax]);
+
+    // Autoplay (pauses on hover)
+    useEffect(() => {
+        const id = setInterval(() => {
+            if (pausedRef.current) return;
+            setProjIndex((i) => (i >= projMax ? 0 : i + 1));
+        }, 3800);
+        return () => clearInterval(id);
+    }, [projMax]);
 
     const service = active !== null ? services[active] : null;
     const go = (idx) => { setCurrent(idx); setSocialOpen(false); };
@@ -473,61 +507,103 @@ export const Hero = () => {
                             Una selección de nuestras creaciones donde el diseño se une con los datos y la IA para resolver problemas.
                         </p>
 
-                        <div className="grid sm:grid-cols-2 gap-6 w-full max-w-4xl mt-12">
-                            {projects.map((p) => {
-                                const cardClass = "group relative bg-white border border-brand-purple/10 rounded-[2rem] p-7 text-left shadow-[0_10px_30px_rgba(99,32,238,0.08)] hover:-translate-y-1.5 hover:border-brand-purple/30 transition-all overflow-hidden";
-                                const inner = (
-                                    <>
-                                        <div className="absolute top-0 right-0 p-6 opacity-[0.05] scale-150 rotate-12 group-hover:rotate-0 transition-transform duration-1000 pointer-events-none">
-                                            <i className={`fa-solid ${p.icon} text-[90px] text-brand-purple`}></i>
-                                        </div>
-                                        <div className="relative z-10">
-                                            <div className="w-14 h-14 rounded-2xl bg-brand-purple/10 flex items-center justify-center text-brand-purple text-xl mb-6 group-hover:bg-brand-purple group-hover:text-white transition-all">
-                                                <i className={`fa-solid ${p.icon}`}></i>
-                                            </div>
-                                            <h3 className="text-xl md:text-2xl font-extrabold text-[#14121D] mb-2 leading-tight">{p.title}</h3>
-                                            <p className="text-sm text-slate-500 font-medium leading-relaxed mb-5">{p.desc}</p>
-                                            <div className="flex flex-wrap gap-2 mb-6">
-                                                {p.tags.map((tag) => (
-                                                    <span key={tag} className="text-[10px] font-bold uppercase tracking-widest text-slate-400 border border-slate-200 rounded-full px-3 py-1">{tag}</span>
-                                                ))}
-                                            </div>
-                                            <div className="flex items-center justify-between pt-4 border-t border-slate-100">
-                                                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Ver Demo</span>
-                                                <div className="w-10 h-10 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center group-hover:bg-brand-purple group-hover:text-white transition-all">
-                                                    <i className={`fa-solid ${p.video ? 'fa-play' : 'fa-arrow-right'} text-[12px]`}></i>
+                        {/* Projects carousel */}
+                        <div
+                            className="w-full max-w-4xl mt-12"
+                            onMouseEnter={() => { pausedRef.current = true; }}
+                            onMouseLeave={() => { pausedRef.current = false; }}
+                        >
+                            <div className="w-full" style={{ overflow: 'hidden' }}>
+                                <div
+                                    style={{
+                                        display: 'flex',
+                                        alignItems: 'stretch',
+                                        width: `${(projTotal * 100) / perView}%`,
+                                        transform: `translateX(-${projIndex * (100 / projTotal)}%)`,
+                                        transition: 'transform 0.6s cubic-bezier(0.7, 0, 0.2, 1)',
+                                    }}
+                                >
+                                    {projects.map((p) => {
+                                        const cardClass = "group relative w-full h-full bg-white border border-brand-purple/10 rounded-[2rem] p-7 text-left shadow-[0_10px_30px_rgba(99,32,238,0.08)] hover:border-brand-purple/30 transition-all overflow-hidden";
+                                        const inner = (
+                                            <>
+                                                <div className="absolute top-0 right-0 p-6 opacity-[0.05] scale-150 rotate-12 group-hover:rotate-0 transition-transform duration-1000 pointer-events-none">
+                                                    <i className={`fa-solid ${p.icon} text-[90px] text-brand-purple`}></i>
                                                 </div>
+                                                <div className="relative z-10">
+                                                    <div className="w-14 h-14 rounded-2xl bg-brand-purple/10 flex items-center justify-center text-brand-purple text-xl mb-6 group-hover:bg-brand-purple group-hover:text-white transition-all">
+                                                        <i className={`fa-solid ${p.icon}`}></i>
+                                                    </div>
+                                                    <h3 className="text-xl md:text-2xl font-extrabold text-[#14121D] mb-2 leading-tight">{p.title}</h3>
+                                                    <p className="text-sm text-slate-500 font-medium leading-relaxed mb-5">{p.desc}</p>
+                                                    <div className="flex flex-wrap gap-2 mb-6">
+                                                        {p.tags.map((tag) => (
+                                                            <span key={tag} className="text-[10px] font-bold uppercase tracking-widest text-slate-400 border border-slate-200 rounded-full px-3 py-1">{tag}</span>
+                                                        ))}
+                                                    </div>
+                                                    <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+                                                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Ver Demo</span>
+                                                        <div className="w-10 h-10 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center group-hover:bg-brand-purple group-hover:text-white transition-all">
+                                                            <i className={`fa-solid ${p.video ? 'fa-play' : 'fa-arrow-right'} text-[12px]`}></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </>
+                                        );
+
+                                        return (
+                                            <div key={p.title} style={{ width: `${100 / projTotal}%` }} className="shrink-0 flex px-2 md:px-3">
+                                                {p.video ? (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setVideoOpen(p.video)}
+                                                        aria-label={`Ver demo en video: ${p.title}`}
+                                                        className={`${cardClass} cursor-pointer`}
+                                                    >
+                                                        {inner}
+                                                    </button>
+                                                ) : (
+                                                    <a href={p.link} target="_blank" rel="noopener noreferrer" className={cardClass}>
+                                                        {inner}
+                                                    </a>
+                                                )}
                                             </div>
-                                        </div>
-                                    </>
-                                );
+                                        );
+                                    })}
+                                </div>
+                            </div>
 
-                                if (p.video) {
-                                    return (
+                            {/* Carousel controls */}
+                            <div className="flex items-center justify-center gap-5 mt-7">
+                                <button
+                                    onClick={() => setProjIndex((projIndex - 1 + (projMax + 1)) % (projMax + 1))}
+                                    aria-label="Proyecto anterior"
+                                    className="w-11 h-11 rounded-full bg-white border border-brand-purple/10 shadow-[0_4px_14px_rgba(99,32,238,0.10)] flex items-center justify-center text-brand-purple hover:bg-brand-purple hover:text-white transition-all active:scale-90 cursor-pointer"
+                                >
+                                    <i className="fa-solid fa-arrow-left"></i>
+                                </button>
+
+                                <div className="flex items-center gap-2">
+                                    {Array.from({ length: projMax + 1 }).map((_, i) => (
                                         <button
-                                            key={p.title}
-                                            type="button"
-                                            onClick={() => setVideoOpen(p.video)}
-                                            aria-label={`Ver demo en video: ${p.title}`}
-                                            className={`${cardClass} w-full cursor-pointer`}
+                                            key={i}
+                                            onClick={() => setProjIndex(i)}
+                                            aria-label={`Ir a la posición ${i + 1}`}
+                                            className="p-1 cursor-pointer"
                                         >
-                                            {inner}
+                                            <span className={`block h-2 rounded-full transition-all ${projIndex === i ? 'w-7 bg-brand-purple' : 'w-2 bg-brand-purple/25 hover:bg-brand-purple/50'}`}></span>
                                         </button>
-                                    );
-                                }
+                                    ))}
+                                </div>
 
-                                return (
-                                    <a
-                                        key={p.title}
-                                        href={p.link}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className={cardClass}
-                                    >
-                                        {inner}
-                                    </a>
-                                );
-                            })}
+                                <button
+                                    onClick={() => setProjIndex((projIndex + 1) % (projMax + 1))}
+                                    aria-label="Proyecto siguiente"
+                                    className="w-11 h-11 rounded-full bg-white border border-brand-purple/10 shadow-[0_4px_14px_rgba(99,32,238,0.10)] flex items-center justify-center text-brand-purple hover:bg-brand-purple hover:text-white transition-all active:scale-90 cursor-pointer"
+                                >
+                                    <i className="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
                         </div>
 
                         <a
